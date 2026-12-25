@@ -1,0 +1,305 @@
+{
+  "status": "trained",
+  "trained_at": "2026-12-25T06:47:41.178084+00:00",
+  "dataset_type": "Synthetic reproducible IMU + GPS dataset (session-grouped split)",
+  "total_samples": 3270,
+  "train_samples": 2289,
+  "val_samples": 489,
+  "test_samples": 492,
+  "unique_sessions": 1090,
+  "leakage_prevention": "Session-grouped split strictly by session_id (zero overlap across train/val/test)",
+  "classes": [
+    "Normal Ride",
+    "Potential Minor Crash",
+    "Potential Moderate Crash",
+    "Potential Severe Crash",
+    "Potential Critical Crash"
+  ],
+  "features": [
+    "accel_x",
+    "accel_y",
+    "accel_z",
+    "gyro_x",
+    "gyro_y",
+    "gyro_z",
+    "accel_magnitude",
+    "sudden_deceleration",
+    "impact_magnitude_g",
+    "gps_speed_kmh",
+    "speed_variation",
+    "orientation_change_deg",
+    "device_tilt_deg",
+    "post_impact_inactivity_sec"
+  ],
+  "selected_model": "LightweightMLP-14-32-16-5",
+  "models": [
+    {
+      "model_name": "NearestCentroid-Baseline",
+      "val_macro_f1": 0.9113,
+      "test_accuracy": 0.9411,
+      "test_precision_macro": 0.9333,
+      "test_recall_macro": 0.9574,
+      "test_f1_macro": 0.9408,
+      "confusion_matrix": [
+        [
+          162,
+          21,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          66,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          82,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          80,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          2,
+          73
+        ]
+      ],
+      "per_class": {
+        "Normal Ride": {
+          "precision": 1.0,
+          "recall": 0.8852,
+          "f1": 0.9391,
+          "support": 183
+        },
+        "Potential Minor Crash": {
+          "precision": 0.7416,
+          "recall": 1.0,
+          "f1": 0.8516,
+          "support": 66
+        },
+        "Potential Moderate Crash": {
+          "precision": 0.9762,
+          "recall": 0.9762,
+          "f1": 0.9762,
+          "support": 84
+        },
+        "Potential Severe Crash": {
+          "precision": 0.9756,
+          "recall": 0.9524,
+          "f1": 0.9639,
+          "support": 84
+        },
+        "Potential Critical Crash": {
+          "precision": 0.9733,
+          "recall": 0.9733,
+          "f1": 0.9733,
+          "support": 75
+        }
+      }
+    },
+    {
+      "model_name": "SoftmaxLogReg-v1",
+      "val_macro_f1": 0.8583,
+      "test_accuracy": 0.8902,
+      "test_precision_macro": 0.8759,
+      "test_recall_macro": 0.888,
+      "test_f1_macro": 0.878,
+      "confusion_matrix": [
+        [
+          165,
+          18,
+          0,
+          0,
+          0
+        ],
+        [
+          7,
+          58,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          81,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          64,
+          19
+        ],
+        [
+          0,
+          0,
+          0,
+          5,
+          70
+        ]
+      ],
+      "per_class": {
+        "Normal Ride": {
+          "precision": 0.9593,
+          "recall": 0.9016,
+          "f1": 0.9296,
+          "support": 183
+        },
+        "Potential Minor Crash": {
+          "precision": 0.7436,
+          "recall": 0.8788,
+          "f1": 0.8056,
+          "support": 66
+        },
+        "Potential Moderate Crash": {
+          "precision": 0.9759,
+          "recall": 0.9643,
+          "f1": 0.9701,
+          "support": 84
+        },
+        "Potential Severe Crash": {
+          "precision": 0.9143,
+          "recall": 0.7619,
+          "f1": 0.8312,
+          "support": 84
+        },
+        "Potential Critical Crash": {
+          "precision": 0.7865,
+          "recall": 0.9333,
+          "f1": 0.8537,
+          "support": 75
+        }
+      }
+    },
+    {
+      "model_name": "LightweightMLP-14-32-16-5",
+      "val_macro_f1": 0.9633,
+      "test_accuracy": 0.9736,
+      "test_precision_macro": 0.9666,
+      "test_recall_macro": 0.9713,
+      "test_f1_macro": 0.9687,
+      "confusion_matrix": [
+        [
+          181,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          66,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          79,
+          4,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          79,
+          4
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          74
+        ]
+      ],
+      "per_class": {
+        "Normal Ride": {
+          "precision": 1.0,
+          "recall": 0.9891,
+          "f1": 0.9945,
+          "support": 183
+        },
+        "Potential Minor Crash": {
+          "precision": 0.9565,
+          "recall": 1.0,
+          "f1": 0.9778,
+          "support": 66
+        },
+        "Potential Moderate Crash": {
+          "precision": 0.9875,
+          "recall": 0.9405,
+          "f1": 0.9634,
+          "support": 84
+        },
+        "Potential Severe Crash": {
+          "precision": 0.9405,
+          "recall": 0.9405,
+          "f1": 0.9405,
+          "support": 84
+        },
+        "Potential Critical Crash": {
+          "precision": 0.9487,
+          "recall": 0.9867,
+          "f1": 0.9673,
+          "support": 75
+        }
+      }
+    }
+  ],
+  "hard_negative_evaluation": {
+    "normal_ride": {
+      "total": 36,
+      "false_positives": 0
+    },
+    "phone_drop": {
+      "total": 21,
+      "false_positives": 1
+    },
+    "pothole": {
+      "total": 30,
+      "false_positives": 1
+    },
+    "sharp_turn": {
+      "total": 27,
+      "false_positives": 0
+    },
+    "stationary": {
+      "total": 15,
+      "false_positives": 0
+    },
+    "sudden_braking": {
+      "total": 30,
+      "false_positives": 0
+    },
+    "uneven_road": {
+      "total": 24,
+      "false_positives": 0
+    }
+  },
+  "tflite_exported": false,
+  "tensorflow_status": "TensorFlow wheels are not available on Python 3.14 and scikit-learn Cython DLLs were blocked by Windows Application Control in this environment. Trained pure-NumPy models from scratch and exported compact JSON neural network weights (crash_severity_model.json) ready for Android / TFLite conversion on Python 3.11/3.12.",
+  "limitations": [
+    "Metrics reflect synthetic simulated sensor distributions only \u2014 NOT real-world crash data.",
+    "Real motorcycle crashes involve helmet/pocket/mount damping and sensor saturation not modeled synthetically.",
+    "Crash severity is an experimental engineering estimate for triage prioritization, NOT a medical diagnosis."
+  ]
+}

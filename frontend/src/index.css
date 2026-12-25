@@ -1,0 +1,106 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --rn-bg: #F1F5F9;
+  --rn-surface: #FFFFFF;
+  --rn-card: #FFFFFF;
+  --rn-card-hover: #F8FAFC;
+  --rn-border: #CBD5E1;
+  --rn-text: #0F172A;
+  --rn-muted: #475569;
+}
+
+.dark {
+  --rn-bg: #0B1220;
+  --rn-surface: #111827;
+  --rn-card: #172033;
+  --rn-card-hover: #1E2942;
+  --rn-border: #273449;
+  --rn-text: #F8FAFC;
+  --rn-muted: #94A3B8;
+}
+
+@layer base {
+  html, body {
+    background-color: var(--rn-bg);
+    color: var(--rn-text);
+    font-family: 'Inter', 'Manrope', system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+  }
+
+  * {
+    border-color: var(--rn-border);
+  }
+}
+
+.rn-card {
+  background-color: var(--rn-card);
+  border: 1px solid var(--rn-border);
+  border-radius: 14px;
+}
+
+.rn-surface {
+  background-color: var(--rn-surface);
+  border: 1px solid var(--rn-border);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom dark scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
+
+/* Leaflet tweaks for dark command centre */
+.leaflet-container {
+  background: #0d1626 !important;
+  font-family: 'Inter', sans-serif !important;
+}
+.dark .leaflet-tile-pane {
+  filter: invert(100%) hue-rotate(180deg) brightness(86%) contrast(92%) saturate(75%);
+}
+.leaflet-popup-content-wrapper {
+  background: #172033 !important;
+  color: #F8FAFC !important;
+  border: 1px solid #273449 !important;
+  border-radius: 12px !important;
+}
+.leaflet-popup-tip {
+  background: #172033 !important;
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.9); opacity: 0.9; }
+  100% { transform: scale(2.1); opacity: 0; }
+}
+.animate-pulse-ring {
+  animation: pulse-ring 1.8s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pulse-ring,
+  .animate-pulse,
+  .animate-spin {
+    animation: none !important;
+  }
+}
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: white !important; color: black !important; }
+}
