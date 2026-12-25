@@ -6,9 +6,11 @@ import time
 from collections import defaultdict, deque
 from contextlib import asynccontextmanager
 
+from pathlib import Path
 from fastapi import FastAPI, Request, WebSocket, WebSocketDisconnect
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
 
 from app.api import (
     analytics,
@@ -125,8 +127,11 @@ def health_check():
     }
 
 
-@app.get("/", tags=["Health"])
+@app.get("/", include_in_schema=False)
 def root():
+    index_file = Path(__file__).resolve().parents[2] / "frontend" / "dist" / "index.html"
+    if index_file.is_file():
+        return FileResponse(str(index_file))
     return {
         "project": "ResQ-Nova",
         "tagline": "Detect the crash. Relay the alert. Route to the right trauma centre.",
@@ -149,3 +154,20 @@ async def websocket_endpoint(websocket: WebSocket):
         await ws_manager.disconnect(websocket)
     except Exception:
         await ws_manager.disconnect(websocket)
+
+
+# Unified single-service SPA serving for Render / Railway / Cloud Run deployments
+_FRONTEND_DIST = Path(__file__).resolve().parents[2] / "frontend" / "dist"
+if _FRONTEND_DIST.is_dir():
+    _assets_dir = _FRONTEND_DIST / "assets"
+    if _assets_dir.is_dir():
+        app.mount("/assets", StaticFiles(directory=str(_assets_dir)), name="assets")
+
+    @app.get("/{full_path:path}", include_in_schema=False)
+    def serve_spa(full_path: str):
+        if full_path.startswith(("api/", "docs", "redoc", "openapi.json", "health", "ws")):
+            return JSONResponse(status_code=404, content={"detail": "Not found"})
+        candidate = _FRONTEND_DIST / full_path
+        if full_path and candidate.is_file():
+            return FileResponse(str(candidate))
+        return FileResponse(str(_FRONTEND_DIST / "index.html"))

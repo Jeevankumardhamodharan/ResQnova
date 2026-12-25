@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: resq-nova
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: APP_ENV
+        value: development
+      - key: DEMO_MODE
+        value: "true"
+      - key: DEMO_AUTH_ENABLED
+        value: "true"
+      - key: DATABASE_URL
+        value: sqlite:///./resq_nova.db
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      - key: ALERT_SIGNING_SECRET
+        generateValue: true
